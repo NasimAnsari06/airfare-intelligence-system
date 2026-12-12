@@ -23,98 +23,116 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg-canvas: #08090B;
-    --glass-surface: rgba(24, 26, 31, 0.58);
-    --glass-surface-hover: rgba(32, 35, 42, 0.68);
-    --glass-border: rgba(255, 255, 255, 0.09);
-    --glass-specular: rgba(255, 255, 255, 0.16);
-    --text-primary: #F5F6F8;
-    --text-secondary: #9CA3AF;
-    --text-muted: #6B7280;
-    --accent-ice: #E2E8F0;
-    --accent-sky: #93C5FD;
+    --glass-bg: rgba(255, 255, 255, 0.055);
+    --glass-bg-elevated: rgba(34, 38, 46, 0.52);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.26);
+    --text-primary: #F8FAFC;
+    --text-secondary: #A1A8B3;
+    --text-muted: #6E7684;
 }
 
-/* Base Canvas */
+/* Ambient Graphite Mesh Canvas (Essential so backdrop-filter blur visibly refracts light) */
 .stApp {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
     color: var(--text-primary);
-    background-color: var(--bg-canvas);
+    background-color: #090B0E;
     background-image:
-        radial-gradient(circle at 15% 10%, rgba(148, 163, 184, 0.09) 0%, transparent 38%),
-        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.05) 0%, transparent 35%),
-        radial-gradient(circle at 50% 95%, rgba(203, 213, 225, 0.05) 0%, transparent 40%),
-        linear-gradient(180deg, #07080A 0%, #0D0F12 52%, #07080A 100%);
+        radial-gradient(circle at 12% 14%, rgba(186, 204, 224, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 86% 18%, rgba(125, 162, 204, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 48% 58%, rgba(148, 163, 184, 0.10) 0%, transparent 38%),
+        radial-gradient(circle at 82% 88%, rgba(203, 213, 225, 0.13) 0%, transparent 32%),
+        linear-gradient(145deg, #07080A 0%, #101318 50%, #080A0D 100%);
     background-attachment: fixed;
 }
 
-/* Hide Default Streamlit Chrome for Native Web-App Feel */
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] {
-    visibility: hidden !important;
+/* Keep Header Transparent & Keep Sidebar Toggle Visible, Only Hide Deploy/Menu */
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+#MainMenu, footer, [data-testid="stDecoration"], [data-testid="stStatusWidget"], .stAppDeployButton {
     display: none !important;
 }
 
-[data-testid="stHeader"] {
-    background: transparent !important;
-    height: 1rem;
+[data-testid="stSidebarCollapsedControl"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 12px !important;
+    color: #F8FAFC !important;
 }
 
 .block-container {
-    max-width: 1440px;
-    padding-top: 1.5rem;
+    max-width: 1460px;
+    padding-top: 1.4rem;
     padding-bottom: 3rem;
 }
 
-/* Sidebar Glass */
-[data-testid="stSidebar"] {
-    background: rgba(14, 15, 18, 0.78) !important;
-    backdrop-filter: blur(32px) saturate(160%);
-    -webkit-backdrop-filter: blur(32px) saturate(160%);
-    border-right: 1px solid var(--glass-border);
+/* ==================== TRANSLUCENT SIDEBAR ==================== */
+section[data-testid="stSidebar"] {
+    background: rgba(20, 23, 29, 0.56) !important;
+    backdrop-filter: blur(36px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(180%) !important;
+    border-right: 1px solid var(--glass-border) !important;
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06), 12px 0 40px rgba(0, 0, 0, 0.35);
+    min-width: 265px !important;
 }
 
-[data-testid="stSidebar"] > div:first-child {
-    padding-top: 1.75rem;
+section[data-testid="stSidebar"] > div:first-child {
+    background: transparent !important;
+    padding-top: 1.5rem;
 }
 
-/* Sidebar Pill Navigation (Replacing Default Red Radios) */
+/* Sidebar Navigation Pills with Custom Icons */
 [data-testid="stSidebar"] [data-testid="stRadio"] > label {
-    display: none;
+    display: none !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
-    gap: 6px;
+    gap: 8px;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] {
-    background: transparent;
-    border-radius: 12px;
-    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 11px 14px;
     margin: 0;
-    border: 1px solid transparent;
-    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
     cursor: pointer;
+    display: flex;
+    align-items: center;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
-    background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 16px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
-/* Hide radio circle dot for clean Apple list look */
+/* Hide default radio circle */
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
     display: none !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] p {
-    font-size: 0.92rem !important;
+    font-size: 0.9rem !important;
     font-weight: 500 !important;
     color: var(--text-secondary) !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p {
@@ -122,19 +140,186 @@ st.markdown("""
     font-weight: 600 !important;
 }
 
-/* Typography */
-h1, h2, h3, h4 {
-    color: var(--text-primary);
-    letter-spacing: -0.025em;
+/* Inject Crisp SVG Line Icons per Nav Item */
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(1) p::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(2) p::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(3) p::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M17 7h4v4'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(4) p::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5'/%3E%3Cpath d='M3 12c0 1.66 4 3 9 3s9-1.34 9-3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ==================== LIQUID GLASS CONTAINERS & CARDS ==================== */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 22px !important;
+    padding: 18px 20px !important;
+    backdrop-filter: blur(32px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(165%) !important;
+    box-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        inset 0 0 24px rgba(255, 255, 255, 0.02),
+        0 16px 38px -10px rgba(0, 0, 0, 0.45) !important;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* KPI Metric Cards */
+div[data-testid="stMetric"] {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+    backdrop-filter: blur(30px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(160%) !important;
+    box-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        0 12px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+div[data-testid="stMetricLabel"] p {
+    color: var(--text-secondary) !important;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #FFFFFF !important;
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em;
+}
+
+/* ==================== TRANSLUCENT DROPDOWNS, SELECTBOXES & POPOVERS ==================== */
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(22px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 13px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    transition: all 0.2s ease !important;
+}
+
+div[data-baseweb="select"] > div:hover,
+div[data-baseweb="input"] > div:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+div[data-baseweb="select"] *,
+div[data-baseweb="input"] input {
+    color: #F8FAFC !important;
+    font-size: 0.88rem !important;
+}
+
+/* Open Dropdown Popover Menu (Translucent Frosted Glass) */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
+ul[role="listbox"] {
+    background: rgba(26, 30, 38, 0.62) !important;
+    backdrop-filter: blur(36px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 15px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 20px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+li[role="option"] {
+    background: transparent !important;
+    color: #E2E8F0 !important;
+    border-radius: 9px !important;
+    margin: 3px 6px !important;
+    padding: 8px 12px !important;
+    transition: background 0.15s ease !important;
+}
+
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"] {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #FFFFFF !important;
+}
+
+/* Sliders */
+[data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
+    background-color: #FFFFFF !important;
+    border: 2px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-testid="stSlider"] [data-baseweb="slider"] > div > div:nth-child(2) {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.9)) !important;
+}
+
+/* Glass Buttons */
+.stButton > button,
+.stDownloadButton > button {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05)) !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 13px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 1.1rem !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+    transition: all 0.2s ease !important;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.10)) !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
+    color: #FFFFFF !important;
+}
+
+/* Header & Typography */
 .page-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding-bottom: 1.25rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .page-title {
@@ -165,113 +350,28 @@ h1, h2, h3, h4 {
     margin: 0 0 12px 0;
 }
 
-/* Native Bordered Containers -> True Liquid Glass Cards */
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
-    border: 1px solid var(--glass-border) !important;
-    border-radius: 22px !important;
-    padding: 18px 20px !important;
-    backdrop-filter: blur(28px) saturate(140%);
-    -webkit-backdrop-filter: blur(28px) saturate(140%);
-    box-shadow:
-        inset 0 1px 0 0 var(--glass-specular),
-        0 14px 36px -8px rgba(0, 0, 0, 0.45);
-    transition: border-color 0.25s ease, transform 0.25s ease;
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #E2E8F0;
 }
 
-[data-testid="stVerticalBlockBorderWrapper"]:hover {
-    border-color: rgba(255, 255, 255, 0.15) !important;
-}
-
-/* KPI Metric Cards */
-div[data-testid="stMetric"] {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    padding: 18px 20px;
-    backdrop-filter: blur(24px);
-    box-shadow: inset 0 1px 0 0 var(--glass-specular), 0 10px 28px rgba(0, 0, 0, 0.35);
-}
-
-div[data-testid="stMetricLabel"] p {
-    color: var(--text-secondary) !important;
-    font-size: 0.8rem !important;
-    font-weight: 500 !important;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-div[data-testid="stMetricValue"] {
-    color: #FFFFFF !important;
-    font-size: 1.75rem !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.03em;
-}
-
-/* Inputs, Selectboxes & Sliders (Titanium / Silver Accent instead of Red) */
-div[data-baseweb="select"] > div,
-div[data-baseweb="input"] > div {
-    background: rgba(15, 17, 21, 0.85) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 12px !important;
-    transition: border-color 0.2s ease;
-}
-
-div[data-baseweb="select"] > div:hover,
-div[data-baseweb="input"] > div:hover {
-    border-color: rgba(255, 255, 255, 0.26) !important;
-}
-
-div[data-baseweb="select"] *,
-div[data-baseweb="input"] input {
-    color: #F3F4F6 !important;
-    font-size: 0.88rem !important;
-}
-
-[data-baseweb="popover"],
-[data-baseweb="menu"],
-ul[role="listbox"],
-li[role="option"] {
-    background: #14161B !important;
-    color: #F3F4F6 !important;
-    border-radius: 12px !important;
-}
-
-li[role="option"]:hover {
-    background: rgba(255, 255, 255, 0.09) !important;
-}
-
-/* Slider Overrides */
-[data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
-    background-color: #F8FAFC !important;
-    border: 2px solid #94A3B8 !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
-}
-
-[data-testid="stSlider"] [data-baseweb="slider"] > div > div:nth-child(2) {
-    background: linear-gradient(90deg, #94A3B8, #E2E8F0) !important;
-}
-
-/* Buttons */
-.stButton > button,
-.stDownloadButton > button {
-    background: rgba(255, 255, 255, 0.10) !important;
-    color: #F8FAFC !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 12px !important;
-    font-size: 0.85rem !important;
-    font-weight: 600 !important;
-    padding: 0.5rem 1.1rem !important;
-    backdrop-filter: blur(16px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    transition: all 0.2s ease;
-}
-
-.stButton > button:hover,
-.stDownloadButton > button:hover {
-    background: rgba(255, 255, 255, 0.18) !important;
-    border-color: rgba(255, 255, 255, 0.28) !important;
-    color: #FFFFFF !important;
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
 }
 
 /* Dataframe */
@@ -281,51 +381,10 @@ li[role="option"]:hover {
     overflow: hidden;
 }
 
-/* Status Badge */
-.status-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    font-size: 0.74rem;
-    font-weight: 500;
-    color: #D1D5DB;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #34D399;
-    box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.16);
-    border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.28);
-}
-
 .app-footer {
     margin-top: 2.5rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     color: var(--text-muted);
     font-size: 0.78rem;
     display: flex;
@@ -376,7 +435,7 @@ def rupees(value) -> str:
     return f"₹{value:,.0f}" if pd.notna(value) else "—"
 
 
-def style_chart(fig, height=320):
+def style_chart(fig, height=310):
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -402,8 +461,8 @@ def style_chart(fig, height=320):
             font=dict(color="#CBD5E1"),
         ),
         hoverlabel=dict(
-            bgcolor="#16181D",
-            bordercolor="rgba(255,255,255,0.18)",
+            bgcolor="rgba(22, 26, 33, 0.85)",
+            bordercolor="rgba(255,255,255,0.22)",
             font=dict(color="#F8FAFC", size=12),
         ),
     )
@@ -432,12 +491,25 @@ def render_header(title: str, subtitle: str):
 with st.sidebar:
     st.markdown(
         """
-        <div style="padding: 0 6px 18px 6px;">
-            <div style="font-size: 1.15rem; font-weight: 700; color: #F8FAFC; letter-spacing: -0.02em;">
-                Airfare Intel
+        <div style="display: flex; align-items: center; gap: 11px; padding: 0 4px 20px 4px;">
+            <div style="
+                width: 36px; height: 36px; border-radius: 11px;
+                background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+                border: 1px solid rgba(255,255,255,0.25);
+                box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+                display: flex; align-items: center; justify-content: center;
+            ">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                </svg>
             </div>
-            <div style="font-size: 0.76rem; color: #6B7280; margin-top: 2px;">
-                Flight Pricing Analytics
+            <div>
+                <div style="font-size: 1.05rem; font-weight: 700; color: #F8FAFC; letter-spacing: -0.02em; line-height: 1.1;">
+                    Airfare Intel
+                </div>
+                <div style="font-size: 0.72rem; color: #8B93A1; margin-top: 2px;">
+                    Flight Analytics
+                </div>
             </div>
         </div>
         """,
@@ -455,18 +527,18 @@ with st.sidebar:
         label_visibility="collapsed",
     )
 
-    st.markdown("<div style='height: 24px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 20px;'></div>", unsafe_allow_html=True)
     with st.container(border=True):
         st.markdown(
             f"""
-            <div style="font-size: 0.74rem; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em;">
+            <div style="font-size: 0.7rem; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.06em;">
                 Dataset Coverage
             </div>
-            <div style="font-size: 1.05rem; font-weight: 600; color: #F3F4F6; margin-top: 4px;">
+            <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-top: 4px;">
                 {df['source_city'].nunique()} Cities · {df['airline'].nunique()} Airlines
             </div>
-            <div style="font-size: 0.76rem; color: #6B7280; margin-top: 4px;">
-                Booking window: {int(df['days_left'].min())}–{int(df['days_left'].max())} days
+            <div style="font-size: 0.75rem; color: #8B93A1; margin-top: 4px;">
+                Window: {int(df['days_left'].min())}–{int(df['days_left'].max())} days prior
             </div>
             """,
             unsafe_allow_html=True,
@@ -537,7 +609,7 @@ if page == "Dashboard":
             fig.update_traces(
                 textposition="inside",
                 textinfo="percent",
-                marker=dict(line=dict(color="#0D0F12", width=2)),
+                marker=dict(line=dict(color="rgba(15,18,24,0.8)", width=2)),
             )
             st.plotly_chart(style_chart(fig, 310), use_container_width=True, config={"displayModeBar": False})
 
@@ -564,7 +636,7 @@ if page == "Dashboard":
             )
             fig.update_traces(
                 line=dict(color="#E2E8F0", width=2.5),
-                fillcolor="rgba(226, 232, 240, 0.08)",
+                fillcolor="rgba(226, 232, 240, 0.10)",
             )
             st.plotly_chart(style_chart(fig, 300), use_container_width=True, config={"displayModeBar": False})
 
@@ -688,7 +760,6 @@ elif page == "Fare Explorer":
             else:
                 price_range = (low_price, high_price)
 
-    # Filter Execution
     result = df.copy()
     if origin != "Any":
         result = result[result["source_city"].astype(str) == origin]
