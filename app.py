@@ -1,3 +1,4 @@
+import re
 import warnings
 from pathlib import Path
 
@@ -69,7 +70,7 @@ button[kind="header"] {
 
 .block-container {
     max-width: 1520px;
-    padding-top: 1.6rem;
+    padding-top: 1.5rem;
     padding-bottom: 3rem;
     padding-left: 2rem;
     padding-right: 2.2rem;
@@ -96,7 +97,7 @@ section[data-testid="stSidebar"] {
 
 section[data-testid="stSidebar"] > div:first-child {
     background: transparent !important;
-    padding: 1.4rem 1rem 1.2rem 1rem;
+    padding: 1.35rem 1rem 1.2rem 1rem;
 }
 
 /* Sidebar Navigation Pills */
@@ -105,14 +106,14 @@ section[data-testid="stSidebar"] > div:first-child {
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
-    gap: 10px;
+    gap: 9px;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] {
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 18px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     margin: 0;
     backdrop-filter: blur(22px) saturate(180%);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
@@ -205,6 +206,12 @@ section[data-testid="stSidebar"] > div:first-child {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5'/%3E%3Cpath d='M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3'/%3E%3C/svg%3E");
 }
 
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(5) p::before {
+    background-color: rgba(145, 200, 255, 0.16);
+    border-color: rgba(185, 220, 255, 0.36);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0F2FE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z'/%3E%3C/svg%3E");
+}
+
 /* ==================== FLEXIBLE FLOATING LIQUID GLASS CARDS ==================== */
 [data-testid="stVerticalBlockBorderWrapper"] {
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
@@ -263,7 +270,7 @@ div[data-testid="stMetricValue"] {
     letter-spacing: -0.03em;
 }
 
-/* ==================== AI INSIGHT GLASS CARD ==================== */
+/* ==================== AI INSIGHT & CHAT GLASS ELEMENTS ==================== */
 .ai-insight-card {
     background: linear-gradient(135deg, rgba(145, 195, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%);
     border: 1px solid rgba(180, 215, 255, 0.28);
@@ -287,7 +294,7 @@ div[data-testid="stMetricValue"] {
 .ai-badge {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     font-size: 0.76rem;
     font-weight: 600;
     color: #E2EFFF;
@@ -317,6 +324,64 @@ div[data-testid="stMetricValue"] {
 
 .ai-insight-body li {
     margin-bottom: 6px;
+}
+
+/* Liquid Glass Chat Bubbles */
+.chat-row-user {
+    display: flex;
+    justify-content: flex-end;
+    margin: 10px 0;
+}
+
+.chat-bubble-user {
+    max-width: 78%;
+    padding: 12px 17px;
+    border-radius: 20px 20px 6px 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.09));
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(0, 0, 0, 0.28);
+    color: #FFFFFF;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.chat-row-ai {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.ai-avatar-orb {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, rgba(165, 210, 255, 0.28), rgba(255, 255, 255, 0.07));
+    border: 1px solid rgba(190, 225, 255, 0.42);
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px rgba(0, 0, 0, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.chat-bubble-ai {
+    max-width: 84%;
+    padding: 14px 18px;
+    border-radius: 20px 20px 20px 6px;
+    background: linear-gradient(145deg, rgba(145, 195, 255, 0.11), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(180, 215, 255, 0.26);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 14px 32px rgba(0, 0, 0, 0.36);
+    color: #F1F5F9;
+    font-size: 0.92rem;
+    line-height: 1.62;
 }
 
 /* ==================== TRANSLUCENT DROPDOWNS, INPUTS & POPOVERS ==================== */
@@ -435,7 +500,7 @@ li[role="option"][aria-selected="true"] {
     flex-wrap: wrap;
     gap: 12px;
     padding: 16px 22px;
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.2rem;
     border-radius: 24px;
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
     border: 1px solid var(--glass-border);
@@ -591,6 +656,13 @@ def rupees(value) -> str:
     return f"₹{value:,.0f}" if pd.notna(value) else "—"
 
 
+def get_groq_client():
+    api_key = st.secrets.get("GROQ_API_KEY", "")
+    if not api_key or Groq is None:
+        return None
+    return Groq(api_key=api_key)
+
+
 def build_stats_summary(frame: pd.DataFrame, scope_label: str) -> tuple[str, dict]:
     by_airline = frame.groupby("airline")["price"].median().sort_values()
     cheapest_carrier = by_airline.index[0]
@@ -648,11 +720,10 @@ def fallback_insights(stats: dict) -> str:
 
 @st.cache_data(show_spinner=False, ttl=3600)
 def generate_groq_insights(prompt_text: str) -> str:
-    api_key = st.secrets.get("GROQ_API_KEY", "")
-    if not api_key or Groq is None:
+    client = get_groq_client()
+    if client is None:
         return ""
 
-    client = Groq(api_key=api_key)
     completion = client.chat.completions.create(
         model="llama-3.1-8b-instant",
         temperature=0.25,
@@ -669,6 +740,193 @@ def generate_groq_insights(prompt_text: str) -> str:
             },
             {"role": "user", "content": prompt_text},
         ],
+    )
+    return completion.choices[0].message.content.strip()
+
+
+@st.cache_data(show_spinner=False)
+def build_project_brain(data: pd.DataFrame) -> str:
+    """Builds complete, accurate knowledge about the repo, tech stack, and full dataset."""
+    cities = sorted(data["source_city"].dropna().unique().tolist())
+    airlines = sorted(data["airline"].dropna().unique().tolist())
+    cabins = sorted(data["class"].dropna().unique().tolist())
+    stops = sorted(data["stops"].dropna().unique().tolist())
+    dep_times = sorted(data["departure_time"].dropna().unique().tolist())
+
+    route_means = data.groupby("route")["price"].mean().sort_values()
+    cheapest_route, cheapest_route_fare = route_means.index[0], route_means.iloc[0]
+    priciest_route, priciest_route_fare = route_means.index[-1], route_means.iloc[-1]
+
+    air_med = data.groupby("airline")["price"].median().sort_values()
+    airline_overview = ", ".join([f"{k} (median {rupees(v)})" for k, v in air_med.items()])
+
+    stop_avg = data.groupby("stops")["price"].mean().sort_values()
+    stop_overview = ", ".join([f"{k} ({rupees(v)})" for k, v in stop_avg.items()])
+
+    dep_avg = data.groupby("departure_time")["price"].mean().sort_values()
+    dep_overview = ", ".join([f"{k} ({rupees(v)})" for k, v in dep_avg.items()])
+
+    return f"""
+=== PROJECT & REPOSITORY KNOWLEDGE ===
+Project Name: Airfare Intelligence System
+Developer: Nasimuddin Ansari
+Purpose: Interactive data science web app that turns historical Indian domestic flight data into actionable airfare analytics, route intelligence, and AI-assisted pricing insights.
+Tech Stack: Python, Streamlit, Pandas, NumPy, Plotly, Groq API (Llama 3.1 - llama-3.1-8b-instant).
+Repository Structure:
+- Data/airfare_data.csv (Historical flight dataset)
+- Model/ (ML model artifacts & files)
+- Notebook/ (EDA & modeling Jupyter notebooks)
+- Airfare_Intelligence_System_Project_Report.pdf (Project report)
+- README.md (Project documentation & live demo link)
+- app.py (Complete Streamlit app with iOS-inspired Liquid Glass UI & Groq AI Assistant)
+- requirements.txt (Python dependencies including groq)
+
+App Pages & Features:
+1. Fare Analytics: KPIs, AI Market Insights, Median Fare by Carrier, Cabin Class Share, Booking Lead Time Curve, Top 8 Highest Average-Fare Routes.
+2. Fare Explorer: 6-column filter dock (Origin, Destination, Airline, Cabin, Departure, Stops), Days Left & Fare Range sliders, Reset All, lowest recorded fare highlight, carrier/stops charts, sortable table (up to 500 rows), and Export CSV.
+3. Route Intelligence: Corridor-level dispersion, fare spread, AI Insights, quartile box plot by carrier & cabin, and Corridor Breakdown summary table.
+4. Dataset Explorer: Full-text search across records, filtered row/column/missing cell metrics, table preview (up to 1,000 rows), and Download CSV.
+5. AI Assistant: Conversational Groq Llama 3.1 assistant grounded in verified Pandas calculations.
+
+=== FULL DATASET OVERVIEW ===
+Total Records: {len(data):,} | Columns ({len(data.columns)}): {', '.join(data.columns.tolist())}
+Missing Values: {int(data.isna().sum().sum())}
+Cities ({len(cities)}): {', '.join(cities)}
+Active Routes: {data['route'].nunique()}
+Airlines ({len(airlines)}): {', '.join(airlines)}
+Cabin Classes: {', '.join(cabins)}
+Stops Options: {', '.join(stops)}
+Departure Slots: {', '.join(dep_times)}
+Booking Lead Window: {int(data['days_left'].min())} to {int(data['days_left'].max())} days before departure
+Duration Range: {data['duration'].min():.2f} hrs to {data['duration'].max():.2f} hrs (avg {data['duration'].mean():.2f} hrs)
+Overall Fare Stats: Min {rupees(data['price'].min())} | Median {rupees(data['price'].median())} | Mean {rupees(data['price'].mean())} | Max {rupees(data['price'].max())}
+Cheapest Route (avg): {cheapest_route} ({rupees(cheapest_route_fare)})
+Most Expensive Route (avg): {priciest_route} ({rupees(priciest_route_fare)})
+Median Fare by Airline: {airline_overview}
+Average Fare by Stops: {stop_overview}
+Average Fare by Departure Time: {dep_overview}
+"""
+
+
+def build_query_context(question: str, data: pd.DataFrame) -> str:
+    """Combines full project knowledge with exact Pandas slice stats for any user question."""
+    q_lower = question.lower()
+    cities = sorted(data["source_city"].dropna().unique().tolist())
+    airlines = sorted(data["airline"].dropna().unique().tolist())
+    cabins = sorted(data["class"].dropna().unique().tolist())
+    stops = sorted(data["stops"].dropna().unique().tolist())
+    dep_times = sorted(data["departure_time"].dropna().unique().tolist())
+
+    city_hits = []
+    for city in cities:
+        match = re.search(rf"\b{re.escape(city.lower())}\b", q_lower)
+        if match:
+            city_hits.append((match.start(), city))
+    city_hits.sort(key=lambda x: x[0])
+    ordered_cities = [c for _, c in city_hits]
+
+    matched_airlines = [a for a in airlines if a.lower().replace("_", " ") in q_lower.replace("_", " ")]
+    matched_cabins = [c for c in cabins if c.lower() in q_lower]
+    matched_stops = [s for s in stops if s.lower().replace("_", " ") in q_lower.replace("_", " ")]
+    matched_deps = [d for d in dep_times if d.lower().replace("_", " ") in q_lower.replace("_", " ")]
+
+    subset = data.copy()
+    filter_notes = []
+
+    if len(ordered_cities) >= 2:
+        src, dst = ordered_cities[0], ordered_cities[1]
+        route_sub = subset[(subset["source_city"] == src) & (subset["destination_city"] == dst)]
+        if not route_sub.empty:
+            subset = route_sub
+            filter_notes.append(f"Route: {src} → {dst}")
+        else:
+            subset = subset[subset["source_city"].isin(ordered_cities) & subset["destination_city"].isin(ordered_cities)]
+            filter_notes.append(f"Cities: {', '.join(ordered_cities)}")
+    elif len(ordered_cities) == 1:
+        c = ordered_cities[0]
+        subset = subset[(subset["source_city"] == c) | (subset["destination_city"] == c)]
+        filter_notes.append(f"City involved: {c}")
+
+    if matched_airlines:
+        subset = subset[subset["airline"].isin(matched_airlines)]
+        filter_notes.append(f"Airlines: {', '.join(matched_airlines)}")
+    if matched_cabins:
+        subset = subset[subset["class"].isin(matched_cabins)]
+        filter_notes.append(f"Cabin: {', '.join(matched_cabins)}")
+    if matched_stops:
+        subset = subset[subset["stops"].isin(matched_stops)]
+        filter_notes.append(f"Stops: {', '.join(matched_stops)}")
+    if matched_deps:
+        subset = subset[subset["departure_time"].isin(matched_deps)]
+        filter_notes.append(f"Departure: {', '.join(matched_deps)}")
+
+    if subset.empty:
+        subset = data
+        filter_notes = ["Full Dataset Fallback (exact filter had 0 rows)"]
+
+    by_air = (
+        subset.groupby("airline")["price"]
+        .agg(count="size", min="min", median="median", mean="mean", max="max")
+        .sort_values("median")
+    )
+    air_lines = [
+        f"  - {idx}: {int(r['count']):,} flights | Min {rupees(r['min'])} | Median {rupees(r['median'])} | Mean {rupees(r['mean'])} | Max {rupees(r['max'])}"
+        for idx, r in by_air.iterrows()
+    ]
+
+    by_class = subset.groupby("class")["price"].agg(count="size", min="min", median="median", mean="mean")
+    class_lines = [
+        f"  - {idx}: {int(r['count']):,} flights | Min {rupees(r['min'])} | Median {rupees(r['median'])} | Mean {rupees(r['mean'])}"
+        for idx, r in by_class.iterrows()
+    ]
+
+    lead_means = subset.groupby("days_left")["price"].mean().sort_values()
+    best_day, best_day_price = int(lead_means.index[0]), float(lead_means.iloc[0])
+    worst_day, worst_day_price = int(lead_means.index[-1]), float(lead_means.iloc[-1])
+
+    cheapest_row = subset.loc[subset["price"].idxmin()]
+
+    slice_summary = (
+        f"\n=== SPECIFIC DATA SLICE FOR THIS QUESTION ({' | '.join(filter_notes) if filter_notes else 'All India'}) ===\n"
+        f"- Matching records: {len(subset):,}\n"
+        f"- Min Fare: {rupees(subset['price'].min())} | Median Fare: {rupees(subset['price'].median())} | Mean Fare: {rupees(subset['price'].mean())} | Max Fare: {rupees(subset['price'].max())}\n"
+        f"- Cheapest recorded flight: {cheapest_row['airline']} ({cheapest_row['source_city']} → {cheapest_row['destination_city']}), {cheapest_row['class']}, {cheapest_row['stops']} stops, {cheapest_row['departure_time']} dep, {cheapest_row['duration']:g} hrs, {int(cheapest_row['days_left'])}d prior at {rupees(cheapest_row['price'])}\n"
+        f"- Best average booking lead time: {best_day} days prior ({rupees(best_day_price)}) vs highest at {worst_day} days prior ({rupees(worst_day_price)})\n"
+        f"- Breakdown by Airline:\n" + "\n".join(air_lines) + "\n"
+        f"- Breakdown by Cabin Class:\n" + "\n".join(class_lines)
+    )
+    return build_project_brain(data) + slice_summary
+
+
+def ask_groq_assistant(question: str, chat_history: list[dict], context_data: str) -> str:
+    client = get_groq_client()
+    if client is None:
+        return (
+            "⚠️ **Groq API connected nahi hai.** Please check karein ki GitHub ke `requirements.txt` mein `groq` add hai "
+            "aur Streamlit Secrets mein `GROQ_API_KEY` save karke app ko **Reboot** kiya gaya hai."
+        )
+
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You are the built-in AI Flight & Model Assistant for 'Airfare Intelligence System'. "
+                "Answer questions clearly, concisely, and accurately using ONLY the verified statistics provided below. "
+                "Support both English and Hinglish naturally based on how the user asks. "
+                "Format prices in ₹ with commas, use short bullet points where helpful, and never invent numbers.\n\n"
+                f"{context_data}"
+            ),
+        }
+    ]
+    for msg in chat_history[-6:]:
+        messages.append({"role": msg["role"], "content": msg["content"]})
+    messages.append({"role": "user", "content": question})
+
+    completion = client.chat.completions.create(
+        model="llama-3.1-8b-instant",
+        temperature=0.3,
+        max_tokens=450,
+        messages=messages,
     )
     return completion.choices[0].message.content.strip()
 
@@ -741,25 +999,57 @@ def style_chart(fig, height=300):
     return fig
 
 
-def render_header(title: str, subtitle: str):
-    st.markdown(
-        f"""
-        <div class="page-header">
-            <div>
-                <h1 class="page-title">{title}</h1>
-                <p class="page-subtitle">{subtitle}</p>
+def go_to_ai():
+    st.session_state["nav_radio"] = "AI Assistant"
+
+
+def render_header(title: str, subtitle: str, show_ai_shortcut: bool = True):
+    groq_online = get_groq_client() is not None
+    status_text = f"{len(df):,} Records · Groq AI Ready" if groq_online else f"{len(df):,} Records Indexed"
+
+    if show_ai_shortcut:
+        h_left, h_right = st.columns([4.4, 1.15], vertical_alignment="center")
+        with h_left:
+            st.markdown(
+                f"""
+                <div class="page-header" style="margin-bottom: 0;">
+                    <div>
+                        <h1 class="page-title">{title}</h1>
+                        <p class="page-subtitle">{subtitle}</p>
+                    </div>
+                    <div class="status-chip">
+                        <span class="status-dot"></span>
+                        <span>{status_text}</span>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with h_right:
+            st.button("✦ Ask AI Assistant", on_click=go_to_ai, use_container_width=True, key=f"btn_ai_{title}")
+        st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
+    else:
+        st.markdown(
+            f"""
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">{title}</h1>
+                    <p class="page-subtitle">{subtitle}</p>
+                </div>
+                <div class="status-chip">
+                    <span class="status-dot"></span>
+                    <span>{status_text}</span>
+                </div>
             </div>
-            <div class="status-chip">
-                <span class="status-dot"></span>
-                <span>{len(df):,} Records Indexed</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 # ==================== FLOATING SIDEBAR NAVIGATION ====================
+if "nav_radio" not in st.session_state:
+    st.session_state["nav_radio"] = "Fare Analytics"
+
 with st.sidebar:
     st.markdown(
         """
@@ -792,11 +1082,13 @@ with st.sidebar:
             "Fare Explorer",
             "Route Intelligence",
             "Dataset Explorer",
+            "AI Assistant",
         ],
+        key="nav_radio",
         label_visibility="collapsed",
     )
 
-    st.markdown("<div style='height: 20px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
     with st.container(border=True):
         st.markdown(
             f"""
@@ -1329,11 +1621,93 @@ elif page == "Dataset Explorer":
         )
 
 
+# ==================== 5. GROQ AI ASSISTANT ====================
+elif page == "AI Assistant":
+    render_header(
+        "AI Flight Assistant",
+        "Ask anything about routes, airline pricing, booking windows, or how this model works.",
+        show_ai_shortcut=False,
+    )
+
+    if "ai_messages" not in st.session_state:
+        st.session_state["ai_messages"] = [
+            {
+                "role": "assistant",
+                "content": (
+                    "Hello! Main **Airfare Intelligence AI Assistant** hoon (powered by Groq Llama 3.1). "
+                    "Aap mujhse **3,00,153 flight records** ke kisi bhi route ka price, cheapest airline, "
+                    "best booking days, ya poore project architecture ke baare mein pooch sakte hain."
+                ),
+            }
+        ]
+
+    with st.container(border=True):
+        q_top_l, q_top_r = st.columns([4.5, 1])
+        with q_top_l:
+            st.markdown(
+                '<div class="card-title">Quick Prompts</div>'
+                '<div class="card-subtitle">Click any prompt below or type your own question at the bottom</div>',
+                unsafe_allow_html=True,
+            )
+        with q_top_r:
+            if st.button("Clear Chat", use_container_width=True):
+                st.session_state["ai_messages"] = st.session_state["ai_messages"][:1]
+                st.rerun()
+
+        qp1, qp2, qp3, qp4 = st.columns(4)
+        sample_prompts = [
+            "Delhi se Mumbai Economy ka cheapest price aur airline kya hai?",
+            "Vistara aur IndiGo ke median fares compare karo",
+            "Sabse sasta flight book karne ke liye kitne din pehle book karein?",
+            "Is Airfare Intelligence project aur dataset mein kya-kya hai?",
+        ]
+        selected_quick = None
+        for idx, (col, prompt_text) in enumerate(zip([qp1, qp2, qp3, qp4], sample_prompts)):
+            with col:
+                if st.button(prompt_text, key=f"qp_{idx}", use_container_width=True):
+                    selected_quick = prompt_text
+
+    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
+    with st.container(border=True):
+        for msg in st.session_state["ai_messages"]:
+            if msg["role"] == "user":
+                st.markdown(
+                    f'<div class="chat-row-user"><div class="chat-bubble-user">{msg["content"]}</div></div>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    f"""
+                    <div class="chat-row-ai">
+                        <div class="ai-avatar-orb">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                            </svg>
+                        </div>
+                        <div class="chat-bubble-ai">{msg["content"]}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+    user_query = st.chat_input("Ask about any route (e.g., Bangalore to Delhi Business fare) or model details...")
+    active_prompt = selected_quick or user_query
+
+    if active_prompt:
+        st.session_state["ai_messages"].append({"role": "user", "content": active_prompt})
+        with st.spinner("Analyzing 300,153 flight records with Groq AI..."):
+            ctx = build_query_context(active_prompt, df)
+            reply = ask_groq_assistant(active_prompt, st.session_state["ai_messages"][:-1], ctx)
+        st.session_state["ai_messages"].append({"role": "assistant", "content": reply})
+        st.rerun()
+
+
 # ==================== FOOTER ====================
 st.markdown(
     """
     <div class="app-footer">
-        <span>Airfare Intelligence · Historical Flight Pricing Analytics</span>
+        <span>Airfare Intelligence · Historical Flight Pricing Analytics & Groq AI</span>
         <span>Developed by Nasimuddin Ansari</span>
     </div>
     """,
