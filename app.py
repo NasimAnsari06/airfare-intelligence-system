@@ -6,6 +6,11 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+try:
+    from groq import Groq
+except ImportError:
+    Groq = None
+
 warnings.filterwarnings("ignore")
 
 st.set_page_config(
@@ -184,7 +189,6 @@ section[data-testid="stSidebar"] > div:first-child {
         0 8px 18px rgba(0, 0, 0, 0.35);
 }
 
-/* Individual Crisp Translucent SVG Icons */
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(1) p::before {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");
 }
@@ -257,6 +261,62 @@ div[data-testid="stMetricValue"] {
     font-size: 1.75rem !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em;
+}
+
+/* ==================== AI INSIGHT GLASS CARD ==================== */
+.ai-insight-card {
+    background: linear-gradient(135deg, rgba(145, 195, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%);
+    border: 1px solid rgba(180, 215, 255, 0.28);
+    border-radius: 24px;
+    padding: 18px 22px;
+    backdrop-filter: blur(34px) saturate(200%);
+    -webkit-backdrop-filter: blur(34px) saturate(200%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 16px 38px rgba(0, 0, 0, 0.38);
+    margin-bottom: 14px;
+}
+
+.ai-insight-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #E2EFFF;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ai-source-pill {
+    font-size: 0.7rem;
+    color: #BFD7F5;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+
+.ai-insight-body {
+    color: #E5ECF5;
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.ai-insight-body ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.ai-insight-body li {
+    margin-bottom: 6px;
 }
 
 /* ==================== TRANSLUCENT DROPDOWNS, INPUTS & POPOVERS ==================== */
@@ -478,7 +538,6 @@ li[role="option"][aria-selected="true"] {
     gap: 8px;
 }
 
-/* Responsive mobile / narrow screen adjustment */
 @media (max-width: 900px) {
     .block-container {
         padding-left: 1rem;
@@ -530,6 +589,122 @@ if missing:
 
 def rupees(value) -> str:
     return f"₹{value:,.0f}" if pd.notna(value) else "—"
+
+
+def build_stats_summary(frame: pd.DataFrame, scope_label: str) -> tuple[str, dict]:
+    by_airline = frame.groupby("airline")["price"].median().sort_values()
+    cheapest_carrier = by_airline.index[0]
+    cheapest_median = by_airline.iloc[0]
+    priciest_carrier = by_airline.index[-1]
+    priciest_median = by_airline.iloc[-1]
+
+    lead_means = frame.groupby("days_left")["price"].mean().sort_values()
+    best_lead_day = int(lead_means.index[0])
+    best_lead_fare = float(lead_means.iloc[0])
+
+    stop_means = frame.groupby("stops")["price"].mean().sort_values()
+    best_stop = str(stop_means.index[0])
+    best_stop_fare = float(stop_means.iloc[0])
+
+    stats = {
+        "scope": scope_label,
+        "records": len(frame),
+        "mean_fare": float(frame["price"].mean()),
+        "median_fare": float(frame["price"].median()),
+        "min_fare": float(frame["price"].min()),
+        "max_fare": float(frame["price"].max()),
+        "cheapest_carrier": cheapest_carrier,
+        "cheapest_median": float(cheapest_median),
+        "priciest_carrier": priciest_carrier,
+        "priciest_median": float(priciest_median),
+        "best_lead_day": best_lead_day,
+        "best_lead_fare": best_lead_fare,
+        "best_stop": best_stop,
+        "best_stop_fare": best_stop_fare,
+    }
+
+    prompt_text = (
+        f"Scope: {stats['scope']}\n"
+        f"Total flights: {stats['records']:,}\n"
+        f"Mean fare: {rupees(stats['mean_fare'])}, Median fare: {rupees(stats['median_fare'])}\n"
+        f"Fare range: {rupees(stats['min_fare'])} to {rupees(stats['max_fare'])}\n"
+        f"Lowest median carrier: {stats['cheapest_carrier']} ({rupees(stats['cheapest_median'])})\n"
+        f"Highest median carrier: {stats['priciest_carrier']} ({rupees(stats['priciest_median'])})\n"
+        f"Cheapest average booking lead time: {stats['best_lead_day']} days before departure ({rupees(stats['best_lead_fare'])})\n"
+        f"Lowest average fare stop option: {stats['best_stop']} ({rupees(stats['best_stop_fare'])})"
+    )
+    return prompt_text, stats
+
+
+def fallback_insights(stats: dict) -> str:
+    return (
+        f"<ul>"
+        f"<li><strong>Best Value Carrier:</strong> {stats['cheapest_carrier']} offers the lowest median fare at {rupees(stats['cheapest_median'])}, compared to {stats['priciest_carrier']} at {rupees(stats['priciest_median'])}.</li>"
+        f"<li><strong>Booking Window:</strong> Historically, average fares dip lowest around <strong>{stats['best_lead_day']} days</strong> before departure ({rupees(stats['best_lead_fare'])}).</li>"
+        f"<li><strong>Stopover Impact:</strong> <strong>{stats['best_stop']}</strong> flights average the lowest fare at {rupees(stats['best_stop_fare'])} across {stats['records']:,} records.</li>"
+        f"</ul>"
+    )
+
+
+@st.cache_data(show_spinner=False, ttl=3600)
+def generate_groq_insights(prompt_text: str) -> str:
+    api_key = st.secrets.get("GROQ_API_KEY", "")
+    if not api_key or Groq is None:
+        return ""
+
+    client = Groq(api_key=api_key)
+    completion = client.chat.completions.create(
+        model="llama-3.1-8b-instant",
+        temperature=0.25,
+        max_tokens=220,
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "You are a concise aviation pricing analyst. "
+                    "Given verified flight statistics, return exactly 3 crisp HTML <li> bullet points "
+                    "wrapped inside a single <ul>...</ul> tag. No markdown, no intro, no outro. "
+                    "Use only the exact numbers provided. Highlight key terms with <strong> tags."
+                ),
+            },
+            {"role": "user", "content": prompt_text},
+        ],
+    )
+    return completion.choices[0].message.content.strip()
+
+
+def render_ai_insights(frame: pd.DataFrame, scope_label: str):
+    if frame.empty or len(frame) < 5:
+        return
+
+    prompt_text, stats = build_stats_summary(frame, scope_label)
+    source_label = "Groq AI · Llama 3.1"
+    try:
+        html_bullets = generate_groq_insights(prompt_text)
+        if not html_bullets or "<li" not in html_bullets:
+            html_bullets = fallback_insights(stats)
+            source_label = "Analytics Engine"
+    except Exception:
+        html_bullets = fallback_insights(stats)
+        source_label = "Analytics Engine"
+
+    st.markdown(
+        f"""
+        <div class="ai-insight-card">
+            <div class="ai-insight-header">
+                <div class="ai-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                    </svg>
+                    <span>AI Market Insights</span>
+                </div>
+                <span class="ai-source-pill">{source_label}</span>
+            </div>
+            <div class="ai-insight-body">{html_bullets}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def style_chart(fig, height=300):
@@ -653,6 +828,7 @@ if page == "Fare Analytics":
     c4.metric("Mean Fare", rupees(df["price"].mean()))
 
     st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
+    render_ai_insights(df, "All Indian domestic routes")
 
     col_left, col_right = st.columns([1.45, 1], gap="medium")
 
@@ -1064,7 +1240,10 @@ elif page == "Route Intelligence":
     m4.metric("Fare Spread", rupees(view["price"].max() - view["price"].min()) if len(view) else "—")
 
     if not view.empty:
+        scope_label = f"{source} to {dest} | Carrier: {airline}"
         st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+        render_ai_insights(view, scope_label)
+
         with st.container(border=True):
             st.markdown(
                 '<div class="card-title">Fare Distribution by Carrier</div>'
