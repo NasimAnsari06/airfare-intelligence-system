@@ -1,3 +1,4 @@
+import html
 import re
 import warnings
 from pathlib import Path
@@ -24,13 +25,6 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "Data" / "airfare_data.csv"
 
-GROQ_MODEL_CANDIDATES = [
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "mixtral-8x7b-32768",
-    "gemma2-9b-it",
-]
-
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -52,12 +46,12 @@ st.markdown("""
     color: var(--text-primary);
     background-color: #06080B;
     background-image:
-        radial-gradient(circle at 12% 14%, rgba(165, 200, 245, 0.24) 0%, transparent 32%),
-        radial-gradient(circle at 86% 12%, rgba(120, 175, 235, 0.20) 0%, transparent 34%),
-        radial-gradient(circle at 48% 48%, rgba(190, 205, 225, 0.11) 0%, transparent 38%),
-        radial-gradient(circle at 80% 88%, rgba(145, 190, 230, 0.18) 0%, transparent 34%),
-        radial-gradient(circle at 16% 85%, rgba(210, 220, 235, 0.14) 0%, transparent 30%),
-        linear-gradient(145deg, #05070A 0%, #0E131B 50%, #06090E 100%);
+        radial-gradient(circle at 12% 14%, rgba(165, 200, 245, 0.22) 0%, transparent 32%),
+        radial-gradient(circle at 86% 12%, rgba(168, 120, 235, 0.16) 0%, transparent 34%),
+        radial-gradient(circle at 48% 48%, rgba(190, 205, 225, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 80% 88%, rgba(236, 130, 185, 0.13) 0%, transparent 34%),
+        radial-gradient(circle at 16% 85%, rgba(210, 220, 235, 0.12) 0%, transparent 30%),
+        linear-gradient(145deg, #06070B 0%, #0F111A 50%, #07080D 100%);
     background-attachment: fixed;
 }
 
@@ -85,7 +79,7 @@ button[kind="header"] {
 
 /* ==================== FLOATING LIQUID GLASS SIDEBAR ==================== */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 22, 30, 0.48) 100%) !important;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 18, 26, 0.52) 100%) !important;
     backdrop-filter: blur(42px) saturate(210%) !important;
     -webkit-backdrop-filter: blur(42px) saturate(210%) !important;
     border: 1px solid var(--glass-border) !important;
@@ -95,7 +89,7 @@ section[data-testid="stSidebar"] {
     box-shadow:
         inset 0 1px 0 0 var(--glass-specular),
         inset 0 0 28px rgba(255, 255, 255, 0.04),
-        0 20px 50px rgba(0, 0, 0, 0.50) !important;
+        0 20px 50px rgba(0, 0, 0, 0.52) !important;
     min-width: 274px !important;
     max-width: 274px !important;
     transform: none !important;
@@ -141,7 +135,7 @@ section[data-testid="stSidebar"] > div:first-child {
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%);
     border: 1px solid var(--glass-border-strong);
     box-shadow:
         inset 0 1px 0 var(--glass-specular),
@@ -188,15 +182,6 @@ section[data-testid="stSidebar"] > div:first-child {
     transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p::before {
-    background-color: rgba(255, 255, 255, 0.22);
-    border-color: rgba(255, 255, 255, 0.45);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.65),
-        0 0 16px rgba(190, 220, 255, 0.28),
-        0 8px 18px rgba(0, 0, 0, 0.35);
-}
-
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(1) p::before {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");
 }
@@ -213,15 +198,29 @@ section[data-testid="stSidebar"] > div:first-child {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5'/%3E%3Cpath d='M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3'/%3E%3C/svg%3E");
 }
 
+/* Colorful Iridescent Translucent AI Assistant Sidebar Icon */
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(5) p::before {
-    background-color: rgba(145, 200, 255, 0.16);
-    border-color: rgba(185, 220, 255, 0.36);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0F2FE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z'/%3E%3C/svg%3E");
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFFFFF' fill-opacity='0.92' stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2L12 2.5z'/%3E%3C/svg%3E") center / 16px 16px no-repeat,
+        linear-gradient(135deg, rgba(168, 85, 247, 0.72), rgba(236, 72, 153, 0.65) 52%, rgba(56, 189, 248, 0.68));
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 0 14px rgba(192, 132, 252, 0.45),
+        0 6px 14px rgba(0, 0, 0, 0.30);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(5):has(input:checked) {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.22) 0%, rgba(236, 72, 153, 0.14) 55%, rgba(56, 189, 248, 0.16) 100%);
+    border-color: rgba(216, 180, 254, 0.46);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 10px 26px rgba(168, 85, 247, 0.22);
 }
 
 /* ==================== FLEXIBLE FLOATING LIQUID GLASS CARDS ==================== */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.028) 100%) !important;
     border: 1px solid var(--glass-border) !important;
     border-radius: 26px !important;
     padding: 20px 22px !important;
@@ -235,12 +234,8 @@ section[data-testid="stSidebar"] > div:first-child {
 }
 
 [data-testid="stVerticalBlockBorderWrapper"]:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: rgba(255, 255, 255, 0.28) !important;
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.52),
-        inset 0 0 36px rgba(255, 255, 255, 0.05),
-        0 26px 56px -14px rgba(0, 0, 0, 0.62) !important;
 }
 
 /* Floating KPI Metric Cards */
@@ -277,16 +272,16 @@ div[data-testid="stMetricValue"] {
     letter-spacing: -0.03em;
 }
 
-/* ==================== AI INSIGHT & CHAT GLASS ELEMENTS ==================== */
+/* ==================== AESTHETIC AI ASSISTANT (OBSIDIAN + AURORA GLASS) ==================== */
 .ai-insight-card {
-    background: linear-gradient(135deg, rgba(145, 195, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%);
-    border: 1px solid rgba(180, 215, 255, 0.28);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.10) 0%, rgba(236, 72, 153, 0.05) 55%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(216, 180, 254, 0.26);
     border-radius: 24px;
     padding: 18px 22px;
     backdrop-filter: blur(34px) saturate(200%);
     -webkit-backdrop-filter: blur(34px) saturate(200%);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
         0 16px 38px rgba(0, 0, 0, 0.38);
     margin-bottom: 14px;
 }
@@ -304,22 +299,22 @@ div[data-testid="stMetricValue"] {
     gap: 8px;
     font-size: 0.76rem;
     font-weight: 600;
-    color: #E2EFFF;
-    letter-spacing: 0.04em;
+    color: #F3E8FF;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
 }
 
 .ai-source-pill {
     font-size: 0.7rem;
-    color: #BFD7F5;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #F5D0FE;
+    background: rgba(192, 132, 252, 0.14);
+    border: 1px solid rgba(216, 180, 254, 0.30);
     border-radius: 999px;
     padding: 3px 10px;
 }
 
 .ai-insight-body {
-    color: #E5ECF5;
+    color: #F3F0F8;
     font-size: 0.9rem;
     line-height: 1.65;
 }
@@ -333,44 +328,50 @@ div[data-testid="stMetricValue"] {
     margin-bottom: 6px;
 }
 
-/* Liquid Glass Chat Bubbles */
+/* AI Assistant Screen Chat Bubbles */
 .chat-row-user {
     display: flex;
     justify-content: flex-end;
-    margin: 10px 0;
+    margin: 12px 0;
 }
 
 .chat-bubble-user {
-    max-width: 78%;
-    padding: 12px 17px;
-    border-radius: 20px 20px 6px 20px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.09));
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    backdrop-filter: blur(26px) saturate(190%);
-    -webkit-backdrop-filter: blur(26px) saturate(190%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(0, 0, 0, 0.28);
+    max-width: 72%;
+    padding: 12px 18px;
+    border-radius: 22px 22px 6px 22px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 10px 26px rgba(0, 0, 0, 0.32);
     color: #FFFFFF;
     font-size: 0.92rem;
+    font-weight: 500;
     line-height: 1.5;
 }
 
 .chat-row-ai {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    margin: 12px 0;
+    gap: 13px;
+    margin: 14px 0;
 }
 
 .ai-avatar-orb {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    border-radius: 13px;
-    background: linear-gradient(145deg, rgba(165, 210, 255, 0.28), rgba(255, 255, 255, 0.07));
-    border: 1px solid rgba(190, 225, 255, 0.42);
-    backdrop-filter: blur(20px) saturate(200%);
-    -webkit-backdrop-filter: blur(20px) saturate(200%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px rgba(0, 0, 0, 0.32);
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.85), rgba(236, 72, 153, 0.78) 52%, rgba(56, 189, 248, 0.82));
+    border: 1px solid rgba(255, 255, 255, 0.50);
+    backdrop-filter: blur(20px) saturate(210%);
+    -webkit-backdrop-filter: blur(20px) saturate(210%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.70),
+        0 0 18px rgba(192, 132, 252, 0.38),
+        0 10px 22px rgba(0, 0, 0, 0.36);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -378,17 +379,33 @@ div[data-testid="stMetricValue"] {
 }
 
 .chat-bubble-ai {
-    max-width: 84%;
-    padding: 14px 18px;
-    border-radius: 20px 20px 20px 6px;
-    background: linear-gradient(145deg, rgba(145, 195, 255, 0.11), rgba(255, 255, 255, 0.04));
-    border: 1px solid rgba(180, 215, 255, 0.26);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 14px 32px rgba(0, 0, 0, 0.36);
-    color: #F1F5F9;
+    max-width: 82%;
+    padding: 15px 20px;
+    border-radius: 22px 22px 22px 6px;
+    background: linear-gradient(145deg, rgba(28, 22, 42, 0.72) 0%, rgba(18, 16, 28, 0.62) 100%);
+    border: 1px solid rgba(216, 180, 254, 0.24);
+    backdrop-filter: blur(36px) saturate(210%);
+    -webkit-backdrop-filter: blur(36px) saturate(210%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        0 16px 36px rgba(0, 0, 0, 0.42);
+    color: #F5F3F9;
     font-size: 0.92rem;
-    line-height: 1.62;
+    line-height: 1.66;
+}
+
+.chat-bubble-ai strong {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.chat-bubble-ai code {
+    background: rgba(216, 180, 254, 0.14);
+    border: 1px solid rgba(216, 180, 254, 0.24);
+    color: #F5D0FE;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.84rem;
 }
 
 /* ==================== TRANSLUCENT DROPDOWNS, INPUTS & POPOVERS ==================== */
@@ -426,8 +443,8 @@ div[data-baseweb="input"] input {
 [data-baseweb="menu"],
 ul[role="listbox"],
 div[role="listbox"] {
-    background: rgba(22, 27, 36, 0.42) !important;
-    background-color: rgba(22, 27, 36, 0.42) !important;
+    background: rgba(20, 18, 30, 0.56) !important;
+    background-color: rgba(20, 18, 30, 0.56) !important;
     backdrop-filter: blur(36px) saturate(210%) !important;
     -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
@@ -468,7 +485,7 @@ li[role="option"][aria-selected="true"] {
 }
 
 [data-testid="stSlider"] [data-baseweb="slider"] > div > div:nth-child(2) {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.95)) !important;
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.72), rgba(236, 72, 153, 0.82)) !important;
 }
 
 [data-testid="stSlider"] [data-testid="stThumbValue"] {
@@ -478,23 +495,23 @@ li[role="option"][aria-selected="true"] {
 /* Liquid Glass Buttons */
 .stButton > button,
 .stDownloadButton > button {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05)) !important;
     color: #F8FAFC !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
     border-radius: 16px !important;
-    font-size: 0.84rem !important;
-    font-weight: 600 !important;
-    padding: 0.5rem 1.05rem !important;
+    font-size: 0.83rem !important;
+    font-weight: 500 !important;
+    padding: 0.52rem 1rem !important;
     backdrop-filter: blur(24px) saturate(185%) !important;
     -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px rgba(0, 0, 0, 0.28) !important;
     transition: all 0.22s ease !important;
 }
 
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12)) !important;
-    border-color: rgba(255, 255, 255, 0.42) !important;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(236, 72, 153, 0.18)) !important;
+    border-color: rgba(216, 180, 254, 0.45) !important;
     transform: translateY(-2px);
     color: #FFFFFF !important;
 }
@@ -588,6 +605,20 @@ li[role="option"][aria-selected="true"] {
     justify-content: center;
 }
 
+/* Styled Chat Input Bar */
+[data-testid="stChatInput"] {
+    background: linear-gradient(145deg, rgba(30, 24, 44, 0.78), rgba(18, 16, 28, 0.72)) !important;
+    border: 1px solid rgba(216, 180, 254, 0.32) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(30px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: #F8FAFC !important;
+}
+
 /* Dataframe */
 [data-testid="stDataFrame"] {
     border: 1px solid var(--glass-border);
@@ -663,11 +694,42 @@ def rupees(value) -> str:
     return f"₹{value:,.0f}" if pd.notna(value) else "—"
 
 
+def format_chat_html(text: str) -> str:
+    """Safely converts simple markdown (**bold**, `code`, newlines) to crisp HTML."""
+    escaped = html.escape(text)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+    return escaped.replace("\n", "<br>")
+
+
 def get_groq_client():
     api_key = st.secrets.get("GROQ_API_KEY", "")
     if not api_key or Groq is None:
         return None
     return Groq(api_key=api_key)
+
+
+@st.cache_data(show_spinner=False, ttl=3600)
+def get_active_groq_models() -> list[str]:
+    client = get_groq_client()
+    if client is None:
+        return []
+    try:
+        all_models = [m.id for m in client.models.list().data]
+        skip_words = ("whisper", "tts", "guard", "embed", "playai", "orpheus")
+        chat_models = [
+            m for m in all_models if not any(w in m.lower() for w in skip_words)
+        ]
+        priority = ("llama", "qwen", "deepseek", "mixtral", "gemma", "kimi")
+        chat_models.sort(
+            key=lambda x: (
+                0 if any(p in x.lower() for p in priority) else 1,
+                x.lower(),
+            )
+        )
+        return chat_models
+    except Exception:
+        return []
 
 
 def build_stats_summary(frame: pd.DataFrame, scope_label: str) -> tuple[str, dict]:
@@ -731,7 +793,7 @@ def generate_groq_insights(prompt_text: str) -> str:
     if client is None:
         return ""
 
-    for model_name in GROQ_MODEL_CANDIDATES:
+    for model_name in get_active_groq_models():
         try:
             completion = client.chat.completions.create(
                 model=model_name,
@@ -741,7 +803,7 @@ def generate_groq_insights(prompt_text: str) -> str:
                     {
                         "role": "system",
                         "content": (
-                            "You are a concise aviation pricing analyst. "
+                            "You are a concise aviation pricing analyst. Reply strictly in clear English. "
                             "Given verified flight statistics, return exactly 3 crisp HTML <li> bullet points "
                             "wrapped inside a single <ul>...</ul> tag. No markdown, no intro, no outro. "
                             "Use only the exact numbers provided. Highlight key terms with <strong> tags."
@@ -758,7 +820,6 @@ def generate_groq_insights(prompt_text: str) -> str:
 
 @st.cache_data(show_spinner=False)
 def build_project_brain(data: pd.DataFrame) -> str:
-    """Builds complete, accurate knowledge about the repo, tech stack, and full dataset."""
     cities = sorted(data["source_city"].dropna().unique().tolist())
     airlines = sorted(data["airline"].dropna().unique().tolist())
     cabins = sorted(data["class"].dropna().unique().tolist())
@@ -782,15 +843,15 @@ def build_project_brain(data: pd.DataFrame) -> str:
 === PROJECT & REPOSITORY KNOWLEDGE ===
 Project Name: Airfare Intelligence System
 Developer: Nasimuddin Ansari
-Purpose: Interactive data science web app that turns historical Indian domestic flight data into actionable airfare analytics, route intelligence, and AI-assisted pricing insights.
-Tech Stack: Python, Streamlit, Pandas, NumPy, Plotly, Groq API (with automatic model fallback).
+Purpose: Interactive data science web application that transforms historical Indian domestic flight data into actionable airfare analytics, route intelligence, and AI-assisted pricing insights.
+Tech Stack: Python, Streamlit, Pandas, NumPy, Plotly, Groq API (auto-selected active model).
 Repository Structure:
 - Data/airfare_data.csv (Historical flight dataset)
 - Model/best_model.joblib (Trained ML model artifact for fare prediction)
 - Notebook/ (EDA & modeling Jupyter notebooks)
 - Airfare_Intelligence_System_Project_Report.pdf (Project report)
 - README.md (Project documentation & live demo link)
-- app.py (Complete Streamlit app with iOS-inspired Liquid Glass UI & Groq AI Assistant)
+- app.py (Complete Streamlit app with translucent Liquid Glass UI & Groq AI Assistant)
 - requirements.txt (Python dependencies including groq)
 
 App Pages & Features:
@@ -821,7 +882,6 @@ Average Fare by Departure Time: {dep_overview}
 
 
 def build_query_context(question: str, data: pd.DataFrame) -> str:
-    """Combines full project knowledge with exact Pandas slice stats for any user question."""
     q_lower = question.lower()
     cities = sorted(data["source_city"].dropna().unique().tolist())
     airlines = sorted(data["airline"].dropna().unique().tolist())
@@ -914,18 +974,22 @@ def ask_groq_assistant(question: str, chat_history: list[dict], context_data: st
     client = get_groq_client()
     if client is None:
         return (
-            "⚠️ **Groq API connected nahi hai.** Please check karein ki GitHub ke `requirements.txt` mein `groq` add hai "
-            "aur Streamlit Secrets mein `GROQ_API_KEY` save karke app ko **Reboot** kiya gaya hai."
+            "Groq API is not connected yet. Please verify that `groq` is listed in `requirements.txt`, "
+            "`GROQ_API_KEY` is saved in Streamlit Secrets, and the app has been rebooted."
         )
+
+    active_models = get_active_groq_models()
+    if not active_models:
+        return "Unable to fetch active models from the Groq API right now. Please check your API key and try again."
 
     messages = [
         {
             "role": "system",
             "content": (
-                "You are the built-in AI Flight & Model Assistant for 'Airfare Intelligence System'. "
-                "Answer questions clearly, concisely, and accurately using ONLY the verified statistics provided below. "
-                "Support both English and Hinglish naturally based on how the user asks. "
-                "Format prices in ₹ with commas, use short bullet points where helpful, and never invent numbers.\n\n"
+                "You are the built-in AI Flight & Model Assistant for the 'Airfare Intelligence System'. "
+                "ALWAYS reply strictly in clear, polished, professional English, regardless of the user's phrasing. "
+                "Use ONLY the verified statistics provided below. "
+                "Format all prices in ₹ with commas, use crisp bullet points when helpful, and never invent numbers.\n\n"
                 f"{context_data}"
             ),
         }
@@ -935,7 +999,7 @@ def ask_groq_assistant(question: str, chat_history: list[dict], context_data: st
     messages.append({"role": "user", "content": question})
 
     last_error = ""
-    for model_name in GROQ_MODEL_CANDIDATES:
+    for model_name in active_models:
         try:
             completion = client.chat.completions.create(
                 model=model_name,
@@ -949,8 +1013,8 @@ def ask_groq_assistant(question: str, chat_history: list[dict], context_data: st
             continue
 
     return (
-        "⚠️ Abhi Groq AI model response nahi de pa raha hai (`NotFoundError` ya quota issue). "
-        f"Latest error: `{last_error[:140]}`"
+        "No active Groq chat model responded to the request. "
+        f"Latest error: `{last_error[:160]}`"
     )
 
 
@@ -974,8 +1038,8 @@ def render_ai_insights(frame: pd.DataFrame, scope_label: str):
         <div class="ai-insight-card">
             <div class="ai-insight-header">
                 <div class="ai-badge">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#E879F9" stroke="#F5D0FE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2L12 2.5z"/>
                     </svg>
                     <span>AI Market Insights</span>
                 </div>
@@ -1014,8 +1078,8 @@ def style_chart(fig, height=300):
             font=dict(color="#CBD5E1"),
         ),
         hoverlabel=dict(
-            bgcolor="rgba(20, 25, 34, 0.80)",
-            bordercolor="rgba(255,255,255,0.28)",
+            bgcolor="rgba(24, 20, 36, 0.85)",
+            bordercolor="rgba(216,180,254,0.34)",
             font=dict(color="#F8FAFC", size=12),
         ),
     )
@@ -1644,11 +1708,11 @@ elif page == "Dataset Explorer":
         )
 
 
-# ==================== 5. GROQ AI ASSISTANT ====================
+# ==================== 5. GROQ AI ASSISTANT (ENGLISH + AURORA GLASS UI) ====================
 elif page == "AI Assistant":
     render_header(
         "AI Flight Assistant",
-        "Ask anything about routes, airline pricing, booking windows, or how this model works.",
+        "Ask about routes, airline pricing, booking windows, or model architecture in plain English.",
         show_ai_shortcut=False,
     )
 
@@ -1657,9 +1721,9 @@ elif page == "AI Assistant":
             {
                 "role": "assistant",
                 "content": (
-                    "Hello! Main **Airfare Intelligence AI Assistant** hoon (powered by Groq AI). "
-                    "Aap mujhse **3,00,153 flight records** ke kisi bhi route ka price, cheapest airline, "
-                    "best booking days, ya poore project architecture aur `best_model.joblib` ke baare mein pooch sakte hain."
+                    "Welcome! I am the **Airfare Intelligence AI Assistant**, powered by Groq. "
+                    "Ask me anything about **300,153 domestic flight records**—including route fares, "
+                    "cheapest airlines, optimal booking windows, or details about this project and `best_model.joblib`."
                 ),
             }
         ]
@@ -1668,8 +1732,8 @@ elif page == "AI Assistant":
         q_top_l, q_top_r = st.columns([4.5, 1])
         with q_top_l:
             st.markdown(
-                '<div class="card-title">Quick Prompts</div>'
-                '<div class="card-subtitle">Click any prompt below or type your own question at the bottom</div>',
+                '<div class="card-title">Suggested Questions</div>'
+                '<div class="card-subtitle">Select a prompt below or type your own question in the input bar</div>',
                 unsafe_allow_html=True,
             )
         with q_top_r:
@@ -1679,10 +1743,10 @@ elif page == "AI Assistant":
 
         qp1, qp2, qp3, qp4 = st.columns(4)
         sample_prompts = [
-            "Delhi se Mumbai Economy ka cheapest price aur airline kya hai?",
-            "Vistara aur IndiGo ke median fares compare karo",
-            "Sabse sasta flight book karne ke liye kitne din pehle book karein?",
-            "Is Airfare Intelligence project aur dataset mein kya-kya hai?",
+            "Cheapest Economy fare from Delhi to Mumbai",
+            "Compare Vistara and IndiGo median fares",
+            "Best booking window for lowest average fare",
+            "Summarize this project, dataset & ML model",
         ]
         selected_quick = None
         for idx, (col, prompt_text) in enumerate(zip([qp1, qp2, qp3, qp4], sample_prompts)):
@@ -1694,9 +1758,10 @@ elif page == "AI Assistant":
 
     with st.container(border=True):
         for msg in st.session_state["ai_messages"]:
+            safe_content = format_chat_html(msg["content"])
             if msg["role"] == "user":
                 st.markdown(
-                    f'<div class="chat-row-user"><div class="chat-bubble-user">{msg["content"]}</div></div>',
+                    f'<div class="chat-row-user"><div class="chat-bubble-user">{safe_content}</div></div>',
                     unsafe_allow_html=True,
                 )
             else:
@@ -1704,17 +1769,17 @@ elif page == "AI Assistant":
                     f"""
                     <div class="chat-row-ai">
                         <div class="ai-avatar-orb">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FFFFFF" fill-opacity="0.95" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2L12 2.5z"/>
                             </svg>
                         </div>
-                        <div class="chat-bubble-ai">{msg["content"]}</div>
+                        <div class="chat-bubble-ai">{safe_content}</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
                 )
 
-    user_query = st.chat_input("Ask about any route (e.g., Bangalore to Delhi Business fare) or model details...")
+    user_query = st.chat_input("Ask about any route (e.g., Delhi to Bangalore Economy fare) or model details...")
     active_prompt = selected_quick or user_query
 
     if active_prompt:
