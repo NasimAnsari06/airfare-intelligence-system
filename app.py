@@ -24,6 +24,13 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "Data" / "airfare_data.csv"
 
+GROQ_MODEL_CANDIDATES = [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "mixtral-8x7b-32768",
+    "gemma2-9b-it",
+]
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -724,24 +731,29 @@ def generate_groq_insights(prompt_text: str) -> str:
     if client is None:
         return ""
 
-    completion = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
-        temperature=0.25,
-        max_tokens=220,
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "You are a concise aviation pricing analyst. "
-                    "Given verified flight statistics, return exactly 3 crisp HTML <li> bullet points "
-                    "wrapped inside a single <ul>...</ul> tag. No markdown, no intro, no outro. "
-                    "Use only the exact numbers provided. Highlight key terms with <strong> tags."
-                ),
-            },
-            {"role": "user", "content": prompt_text},
-        ],
-    )
-    return completion.choices[0].message.content.strip()
+    for model_name in GROQ_MODEL_CANDIDATES:
+        try:
+            completion = client.chat.completions.create(
+                model=model_name,
+                temperature=0.25,
+                max_tokens=220,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a concise aviation pricing analyst. "
+                            "Given verified flight statistics, return exactly 3 crisp HTML <li> bullet points "
+                            "wrapped inside a single <ul>...</ul> tag. No markdown, no intro, no outro. "
+                            "Use only the exact numbers provided. Highlight key terms with <strong> tags."
+                        ),
+                    },
+                    {"role": "user", "content": prompt_text},
+                ],
+            )
+            return completion.choices[0].message.content.strip()
+        except Exception:
+            continue
+    return ""
 
 
 @st.cache_data(show_spinner=False)
@@ -771,10 +783,10 @@ def build_project_brain(data: pd.DataFrame) -> str:
 Project Name: Airfare Intelligence System
 Developer: Nasimuddin Ansari
 Purpose: Interactive data science web app that turns historical Indian domestic flight data into actionable airfare analytics, route intelligence, and AI-assisted pricing insights.
-Tech Stack: Python, Streamlit, Pandas, NumPy, Plotly, Groq API (Llama 3.1 - llama-3.1-8b-instant).
+Tech Stack: Python, Streamlit, Pandas, NumPy, Plotly, Groq API (with automatic model fallback).
 Repository Structure:
 - Data/airfare_data.csv (Historical flight dataset)
-- Model/ (ML model artifacts & files)
+- Model/best_model.joblib (Trained ML model artifact for fare prediction)
 - Notebook/ (EDA & modeling Jupyter notebooks)
 - Airfare_Intelligence_System_Project_Report.pdf (Project report)
 - README.md (Project documentation & live demo link)
@@ -786,7 +798,7 @@ App Pages & Features:
 2. Fare Explorer: 6-column filter dock (Origin, Destination, Airline, Cabin, Departure, Stops), Days Left & Fare Range sliders, Reset All, lowest recorded fare highlight, carrier/stops charts, sortable table (up to 500 rows), and Export CSV.
 3. Route Intelligence: Corridor-level dispersion, fare spread, AI Insights, quartile box plot by carrier & cabin, and Corridor Breakdown summary table.
 4. Dataset Explorer: Full-text search across records, filtered row/column/missing cell metrics, table preview (up to 1,000 rows), and Download CSV.
-5. AI Assistant: Conversational Groq Llama 3.1 assistant grounded in verified Pandas calculations.
+5. AI Assistant: Conversational Groq AI assistant grounded in verified Pandas calculations.
 
 === FULL DATASET OVERVIEW ===
 Total Records: {len(data):,} | Columns ({len(data.columns)}): {', '.join(data.columns.tolist())}
@@ -922,13 +934,24 @@ def ask_groq_assistant(question: str, chat_history: list[dict], context_data: st
         messages.append({"role": msg["role"], "content": msg["content"]})
     messages.append({"role": "user", "content": question})
 
-    completion = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
-        temperature=0.3,
-        max_tokens=450,
-        messages=messages,
+    last_error = ""
+    for model_name in GROQ_MODEL_CANDIDATES:
+        try:
+            completion = client.chat.completions.create(
+                model=model_name,
+                temperature=0.3,
+                max_tokens=450,
+                messages=messages,
+            )
+            return completion.choices[0].message.content.strip()
+        except Exception as exc:
+            last_error = str(exc)
+            continue
+
+    return (
+        "⚠️ Abhi Groq AI model response nahi de pa raha hai (`NotFoundError` ya quota issue). "
+        f"Latest error: `{last_error[:140]}`"
     )
-    return completion.choices[0].message.content.strip()
 
 
 def render_ai_insights(frame: pd.DataFrame, scope_label: str):
@@ -936,7 +959,7 @@ def render_ai_insights(frame: pd.DataFrame, scope_label: str):
         return
 
     prompt_text, stats = build_stats_summary(frame, scope_label)
-    source_label = "Groq AI · Llama 3.1"
+    source_label = "Groq AI"
     try:
         html_bullets = generate_groq_insights(prompt_text)
         if not html_bullets or "<li" not in html_bullets:
@@ -1634,9 +1657,9 @@ elif page == "AI Assistant":
             {
                 "role": "assistant",
                 "content": (
-                    "Hello! Main **Airfare Intelligence AI Assistant** hoon (powered by Groq Llama 3.1). "
+                    "Hello! Main **Airfare Intelligence AI Assistant** hoon (powered by Groq AI). "
                     "Aap mujhse **3,00,153 flight records** ke kisi bhi route ka price, cheapest airline, "
-                    "best booking days, ya poore project architecture ke baare mein pooch sakte hain."
+                    "best booking days, ya poore project architecture aur `best_model.joblib` ke baare mein pooch sakte hain."
                 ),
             }
         ]
