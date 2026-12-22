@@ -23,29 +23,32 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --glass-surface: rgba(255, 255, 255, 0.06);
-    --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-specular: rgba(255, 255, 255, 0.28);
+    --glass-bg: rgba(255, 255, 255, 0.055);
+    --glass-bg-strong: rgba(255, 255, 255, 0.11);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-border-strong: rgba(255, 255, 255, 0.34);
+    --glass-specular: rgba(255, 255, 255, 0.42);
     --text-primary: #F8FAFC;
-    --text-secondary: #A1A8B3;
-    --text-muted: #6E7684;
+    --text-secondary: #B4BCC8;
+    --text-muted: #7C8594;
 }
 
-/* Rich Layered Graphite Mesh Canvas so blur visibly refracts light */
+/* ==================== LIQUID GRAPHITE AURORA CANVAS ==================== */
 .stApp {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
     color: var(--text-primary);
-    background-color: #080A0D;
+    background-color: #06080B;
     background-image:
-        radial-gradient(circle at 14% 12%, rgba(190, 210, 235, 0.20) 0%, transparent 34%),
-        radial-gradient(circle at 86% 16%, rgba(120, 165, 215, 0.16) 0%, transparent 36%),
-        radial-gradient(circle at 46% 54%, rgba(155, 170, 190, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 82% 86%, rgba(205, 215, 230, 0.15) 0%, transparent 34%),
-        linear-gradient(145deg, #06080A 0%, #10141B 50%, #07090D 100%);
+        radial-gradient(circle at 12% 14%, rgba(165, 200, 245, 0.24) 0%, transparent 32%),
+        radial-gradient(circle at 86% 12%, rgba(120, 175, 235, 0.20) 0%, transparent 34%),
+        radial-gradient(circle at 48% 48%, rgba(190, 205, 225, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 80% 88%, rgba(145, 190, 230, 0.18) 0%, transparent 34%),
+        radial-gradient(circle at 16% 85%, rgba(210, 220, 235, 0.14) 0%, transparent 30%),
+        linear-gradient(145deg, #05070A 0%, #0E131B 50%, #06090E 100%);
     background-attachment: fixed;
 }
 
-/* Hide Default Streamlit Toolbar, Deploy Button & Collapse Arrow */
+/* Hide Default Streamlit Chrome */
 #MainMenu,
 footer,
 [data-testid="stHeader"],
@@ -60,31 +63,35 @@ button[kind="header"] {
 }
 
 .block-container {
-    max-width: 1480px;
-    padding-top: 1.75rem;
+    max-width: 1520px;
+    padding-top: 1.6rem;
     padding-bottom: 3rem;
-    padding-left: 2.2rem;
+    padding-left: 2rem;
     padding-right: 2.2rem;
 }
 
-/* ==================== LOCKED TRANSLUCENT SIDEBAR ==================== */
+/* ==================== FLOATING LIQUID GLASS SIDEBAR ==================== */
 section[data-testid="stSidebar"] {
-    background: rgba(18, 21, 28, 0.54) !important;
-    backdrop-filter: blur(38px) saturate(185%) !important;
-    -webkit-backdrop-filter: blur(38px) saturate(185%) !important;
-    border-right: 1px solid var(--glass-border) !important;
-    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08), 14px 0 42px rgba(0, 0, 0, 0.38) !important;
-    min-width: 270px !important;
-    max-width: 270px !important;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 22, 30, 0.48) 100%) !important;
+    backdrop-filter: blur(42px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(42px) saturate(210%) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 26px !important;
+    margin: 14px 0 14px 14px !important;
+    height: calc(100vh - 28px) !important;
+    box-shadow:
+        inset 0 1px 0 0 var(--glass-specular),
+        inset 0 0 28px rgba(255, 255, 255, 0.04),
+        0 20px 50px rgba(0, 0, 0, 0.50) !important;
+    min-width: 274px !important;
+    max-width: 274px !important;
     transform: none !important;
     visibility: visible !important;
 }
 
 section[data-testid="stSidebar"] > div:first-child {
     background: transparent !important;
-    padding-top: 1.65rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding: 1.4rem 1rem 1.2rem 1rem;
 }
 
 /* Sidebar Navigation Pills */
@@ -93,34 +100,39 @@ section[data-testid="stSidebar"] > div:first-child {
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
-    gap: 8px;
+    gap: 10px;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
-    padding: 11px 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 10px 12px;
     margin: 0;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
     display: flex;
     align-items: center;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 10px 24px rgba(0, 0, 0, 0.32);
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07));
-    border: 1px solid rgba(255, 255, 255, 0.30);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+    border: 1px solid var(--glass-border-strong);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 8px 22px rgba(0, 0, 0, 0.28);
+        inset 0 1px 0 var(--glass-specular),
+        0 12px 28px rgba(0, 0, 0, 0.38);
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
@@ -133,7 +145,8 @@ section[data-testid="stSidebar"] > div:first-child {
     color: var(--text-secondary) !important;
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 12px;
+    margin: 0 !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p {
@@ -141,99 +154,120 @@ section[data-testid="stSidebar"] > div:first-child {
     font-weight: 600 !important;
 }
 
-/* Crisp SVG Icons per Nav Item */
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(1) p::before {
+/* ==================== TRANSLUCENT FLOATING LIQUID ICONS ==================== */
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] p::before {
     content: "";
-    width: 16px;
-    height: 16px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 11px;
     display: inline-block;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E") no-repeat center / contain;
+    background-color: rgba(255, 255, 255, 0.09);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(18px) saturate(200%);
+    -webkit-backdrop-filter: blur(18px) saturate(200%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 6px 14px rgba(0, 0, 0, 0.28);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p::before {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 0 16px rgba(190, 220, 255, 0.28),
+        0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Individual Crisp Translucent SVG Icons */
+[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(1) p::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(2) p::before {
-    content: "";
-    width: 16px;
-    height: 16px;
-    display: inline-block;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat center / contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(3) p::before {
-    content: "";
-    width: 16px;
-    height: 16px;
-    display: inline-block;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M17 7h4v4'/%3E%3C/svg%3E") no-repeat center / contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M17 7h4v4'/%3E%3C/svg%3E");
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:nth-of-type(4) p::before {
-    content: "";
-    width: 16px;
-    height: 16px;
-    display: inline-block;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5'/%3E%3Cpath d='M3 12c0 1.66 4 3 9 3s9-1.34 9-3'/%3E%3C/svg%3E") no-repeat center / contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5'/%3E%3Cpath d='M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3'/%3E%3C/svg%3E");
 }
 
-/* ==================== LIQUID GLASS CONTAINERS & CARDS ==================== */
+/* ==================== FLEXIBLE FLOATING LIQUID GLASS CARDS ==================== */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
     border: 1px solid var(--glass-border) !important;
-    border-radius: 22px !important;
-    padding: 18px 20px !important;
-    backdrop-filter: blur(34px) saturate(170%) !important;
-    -webkit-backdrop-filter: blur(34px) saturate(170%) !important;
+    border-radius: 26px !important;
+    padding: 20px 22px !important;
+    backdrop-filter: blur(38px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(38px) saturate(195%) !important;
     box-shadow:
         inset 0 1px 0 0 var(--glass-specular),
-        inset 0 0 24px rgba(255, 255, 255, 0.02),
-        0 16px 38px -10px rgba(0, 0, 0, 0.45) !important;
-    transition: border-color 0.25s ease;
+        inset 0 0 32px rgba(255, 255, 255, 0.03),
+        0 20px 44px -12px rgba(0, 0, 0, 0.52) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease !important;
 }
 
 [data-testid="stVerticalBlockBorderWrapper"]:hover {
-    border-color: rgba(255, 255, 255, 0.22) !important;
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.52),
+        inset 0 0 36px rgba(255, 255, 255, 0.05),
+        0 26px 56px -14px rgba(0, 0, 0, 0.62) !important;
 }
 
-/* KPI Metric Cards */
+/* Floating KPI Metric Cards */
 div[data-testid="stMetric"] {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.105) 0%, rgba(255, 255, 255, 0.032) 100%) !important;
     border: 1px solid var(--glass-border) !important;
-    border-radius: 20px !important;
-    padding: 16px 19px !important;
-    backdrop-filter: blur(32px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(32px) saturate(165%) !important;
+    border-radius: 24px !important;
+    padding: 18px 20px !important;
+    backdrop-filter: blur(36px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(195%) !important;
     box-shadow:
         inset 0 1px 0 0 var(--glass-specular),
-        0 12px 30px rgba(0, 0, 0, 0.35) !important;
+        0 16px 36px -8px rgba(0, 0, 0, 0.44) !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease !important;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.28) !important;
 }
 
 div[data-testid="stMetricLabel"] p {
     color: var(--text-secondary) !important;
-    font-size: 0.74rem !important;
+    font-size: 0.72rem !important;
     font-weight: 600 !important;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
 }
 
 div[data-testid="stMetricValue"] {
     color: #FFFFFF !important;
-    font-size: 1.7rem !important;
+    font-size: 1.75rem !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em;
 }
 
-/* ==================== TRUE TRANSLUCENT DROPDOWNS & POPOVERS ==================== */
+/* ==================== TRANSLUCENT DROPDOWNS, INPUTS & POPOVERS ==================== */
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {
-    background: rgba(255, 255, 255, 0.06) !important;
-    backdrop-filter: blur(24px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 13px !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    background: rgba(255, 255, 255, 0.075) !important;
+    backdrop-filter: blur(26px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
     outline: none !important;
     transition: all 0.2s ease !important;
 }
@@ -242,9 +276,9 @@ div[data-baseweb="select"] > div:hover,
 div[data-baseweb="select"] > div:focus-within,
 div[data-baseweb="input"] > div:hover,
 div[data-baseweb="input"] > div:focus-within {
-    background: rgba(255, 255, 255, 0.11) !important;
-    border-color: rgba(255, 255, 255, 0.34) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.13) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 0 0 2px rgba(255, 255, 255, 0.09) !important;
 }
 
 div[data-baseweb="select"] *,
@@ -254,25 +288,23 @@ div[data-baseweb="input"] input {
     background-color: transparent !important;
 }
 
-/* Force Translucent Frosted Glass on Open Dropdown Portal & All Nested Containers */
 [data-baseweb="popover"],
 [data-baseweb="popover"] > div,
 [data-baseweb="popover"] > div > div,
 [data-baseweb="menu"],
 ul[role="listbox"],
 div[role="listbox"] {
-    background: rgba(24, 28, 36, 0.44) !important;
-    background-color: rgba(24, 28, 36, 0.44) !important;
-    backdrop-filter: blur(32px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.20) !important;
-    border-radius: 16px !important;
+    background: rgba(22, 27, 36, 0.42) !important;
+    background-color: rgba(22, 27, 36, 0.42) !important;
+    backdrop-filter: blur(36px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 18px !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.26),
-        0 22px 50px rgba(0, 0, 0, 0.55) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        0 24px 54px rgba(0, 0, 0, 0.58) !important;
 }
 
-/* Remove double borders inside nested popover divs */
 [data-baseweb="popover"] > div,
 [data-baseweb="popover"] > div > div,
 ul[role="listbox"] {
@@ -282,72 +314,80 @@ ul[role="listbox"] {
 
 li[role="option"] {
     background: transparent !important;
-    background-color: transparent !important;
     color: #E2E8F0 !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     margin: 3px 6px !important;
     padding: 8px 12px !important;
-    transition: background 0.15s ease !important;
+    transition: background 0.16s ease !important;
 }
 
 li[role="option"]:hover,
 li[role="option"][aria-selected="true"] {
-    background: rgba(255, 255, 255, 0.16) !important;
-    background-color: rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.18) !important;
     color: #FFFFFF !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
 }
 
-/* Sliders (Silver Glass instead of Red) */
+/* Liquid Glass Sliders */
 [data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
-    background-color: #FFFFFF !important;
-    border: 2px solid rgba(255, 255, 255, 0.65) !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.55) !important;
 }
 
 [data-testid="stSlider"] [data-baseweb="slider"] > div > div:nth-child(2) {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.92)) !important;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.95)) !important;
 }
 
 [data-testid="stSlider"] [data-testid="stThumbValue"] {
-    color: #E2E8F0 !important;
+    color: #F1F5F9 !important;
 }
 
-/* Glass Buttons */
+/* Liquid Glass Buttons */
 .stButton > button,
 .stDownloadButton > button {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)) !important;
     color: #F8FAFC !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
-    border-radius: 13px !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 16px !important;
     font-size: 0.84rem !important;
     font-weight: 600 !important;
-    padding: 0.48rem 1rem !important;
-    backdrop-filter: blur(22px) !important;
-    -webkit-backdrop-filter: blur(22px) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(0, 0, 0, 0.25) !important;
-    transition: all 0.2s ease !important;
+    padding: 0.5rem 1.05rem !important;
+    backdrop-filter: blur(24px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+    transition: all 0.22s ease !important;
 }
 
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10)) !important;
-    border-color: rgba(255, 255, 255, 0.34) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12)) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    transform: translateY(-2px);
     color: #FFFFFF !important;
 }
 
-/* Header & Typography */
+/* Header & Floating Status Chip */
 .page-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-    padding-bottom: 1.1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 22px;
     margin-bottom: 1.35rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(36px) saturate(195%);
+    -webkit-backdrop-filter: blur(36px) saturate(195%);
+    box-shadow:
+        inset 0 1px 0 var(--glass-specular),
+        0 14px 34px rgba(0, 0, 0, 0.36);
 }
 
 .page-title {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.03em;
     color: #F8FAFC;
@@ -356,15 +396,15 @@ li[role="option"][aria-selected="true"] {
 }
 
 .page-subtitle {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--text-secondary);
     margin: 4px 0 0 0;
 }
 
 .card-title {
-    font-size: 1rem;
+    font-size: 1.02rem;
     font-weight: 600;
-    color: #F1F5F9;
+    color: #F8FAFC;
     margin: 0 0 2px 0;
 }
 
@@ -377,44 +417,77 @@ li[role="option"][aria-selected="true"] {
 .status-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 13px;
+    gap: 8px;
+    padding: 7px 14px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
-    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    font-size: 0.76rem;
     font-weight: 500;
-    color: #E2E8F0;
+    color: #F1F5F9;
 }
 
 .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #34D399;
-    box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+}
+
+/* Floating Brand Icon */
+.liquid-brand-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.07));
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 10px 22px rgba(0, 0, 0, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Dataframe */
 [data-testid="stDataFrame"] {
     border: 1px solid var(--glass-border);
-    border-radius: 14px;
+    border-radius: 18px;
     overflow: hidden;
 }
 
 .app-footer {
-    margin-top: 2.5rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 2.2rem;
+    padding: 14px 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(24px);
     color: var(--text-muted);
     font-size: 0.78rem;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
+}
+
+/* Responsive mobile / narrow screen adjustment */
+@media (max-width: 900px) {
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    section[data-testid="stSidebar"] {
+        margin: 8px !important;
+        border-radius: 20px !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
@@ -471,22 +544,22 @@ def style_chart(fig, height=300):
         margin=dict(l=6, r=6, t=10, b=6),
         height=height,
         xaxis=dict(
-            gridcolor="rgba(255,255,255,0.06)",
-            zerolinecolor="rgba(255,255,255,0.06)",
-            tickfont=dict(color="#94A3B8"),
+            gridcolor="rgba(255,255,255,0.07)",
+            zerolinecolor="rgba(255,255,255,0.07)",
+            tickfont=dict(color="#A1AEC0"),
         ),
         yaxis=dict(
-            gridcolor="rgba(255,255,255,0.06)",
-            zerolinecolor="rgba(255,255,255,0.06)",
-            tickfont=dict(color="#94A3B8"),
+            gridcolor="rgba(255,255,255,0.07)",
+            zerolinecolor="rgba(255,255,255,0.07)",
+            tickfont=dict(color="#A1AEC0"),
         ),
         legend=dict(
             bgcolor="rgba(0,0,0,0)",
             font=dict(color="#CBD5E1"),
         ),
         hoverlabel=dict(
-            bgcolor="rgba(22, 26, 33, 0.85)",
-            bordercolor="rgba(255,255,255,0.22)",
+            bgcolor="rgba(20, 25, 34, 0.80)",
+            bordercolor="rgba(255,255,255,0.28)",
             font=dict(color="#F8FAFC", size=12),
         ),
     )
@@ -511,32 +584,26 @@ def render_header(title: str, subtitle: str):
     )
 
 
-# ==================== LOCKED SIDEBAR NAVIGATION ====================
+# ==================== FLOATING SIDEBAR NAVIGATION ====================
 with st.sidebar:
     st.markdown(
         """
-        <div style="display: flex; align-items: center; gap: 11px; padding: 0 4px 18px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px;">
-            <div style="
-                width: 38px; height: 38px; border-radius: 12px;
-                background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.06));
-                border: 1px solid rgba(255,255,255,0.28);
-                box-shadow: inset 0 1px 0 rgba(255,255,255,0.38);
-                display: flex; align-items: center; justify-content: center;
-            ">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 2px 4px 18px 4px; border-bottom: 1px solid rgba(255,255,255,0.10); margin-bottom: 16px;">
+            <div class="liquid-brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
                 </svg>
             </div>
             <div>
-                <div style="font-size: 1.06rem; font-weight: 700; color: #F8FAFC; letter-spacing: -0.02em; line-height: 1.15;">
+                <div style="font-size: 1.05rem; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.15;">
                     Airfare Intelligence
                 </div>
-                <div style="font-size: 0.72rem; color: #8B93A1; margin-top: 2px;">
+                <div style="font-size: 0.72rem; color: #A1AEC0; margin-top: 2px;">
                     Domestic Flight Analytics
                 </div>
             </div>
         </div>
-        <div style="font-size: 0.68rem; font-weight: 600; color: #6E7684; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 6px 8px 6px;">
+        <div style="font-size: 0.68rem; font-weight: 600; color: #8A94A6; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 6px 8px 6px;">
             Workspace
         </div>
         """,
@@ -554,17 +621,17 @@ with st.sidebar:
         label_visibility="collapsed",
     )
 
-    st.markdown("<div style='height: 22px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 20px;'></div>", unsafe_allow_html=True)
     with st.container(border=True):
         st.markdown(
             f"""
-            <div style="font-size: 0.68rem; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.06em;">
+            <div style="font-size: 0.68rem; color: #A1AEC0; text-transform: uppercase; letter-spacing: 0.06em;">
                 Dataset Snapshot
             </div>
-            <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-top: 4px;">
+            <div style="font-size: 1.02rem; font-weight: 600; color: #FFFFFF; margin-top: 4px;">
                 {df['source_city'].nunique()} Cities · {df['airline'].nunique()} Carriers
             </div>
-            <div style="font-size: 0.75rem; color: #8B93A1; margin-top: 4px;">
+            <div style="font-size: 0.75rem; color: #94A3B8; margin-top: 4px;">
                 Lead window: {int(df['days_left'].min())}–{int(df['days_left'].max())} days
             </div>
             """,
@@ -587,7 +654,6 @@ if page == "Fare Analytics":
 
     st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
-    # Modern Asymmetric Bento Grid Row 1
     col_left, col_right = st.columns([1.45, 1], gap="medium")
 
     with col_left:
@@ -607,7 +673,7 @@ if page == "Fare Analytics":
                 x="airline",
                 y="price",
                 color="price",
-                color_continuous_scale=["#64748B", "#94A3B8", "#E2E8F0"],
+                color_continuous_scale=["#64748B", "#94A3B8", "#F1F5F9"],
                 labels={"price": "Median Fare (₹)", "airline": ""},
             )
             fig.update_coloraxes(showscale=False)
@@ -632,7 +698,7 @@ if page == "Fare Analytics":
                 names="class",
                 values="records",
                 hole=0.72,
-                color_discrete_sequence=["#E2E8F0", "#64748B", "#334155"],
+                color_discrete_sequence=["#F1F5F9", "#64748B", "#334155"],
             )
             fig.update_traces(
                 textposition="inside",
@@ -643,7 +709,6 @@ if page == "Fare Analytics":
 
     st.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
 
-    # Modern Asymmetric Bento Grid Row 2
     col_left, col_right = st.columns([1.45, 1], gap="medium")
 
     with col_left:
@@ -665,8 +730,8 @@ if page == "Fare Analytics":
                 labels={"days_left": "Days Before Departure", "price": "Average Fare (₹)"},
             )
             fig.update_traces(
-                line=dict(color="#E2E8F0", width=2.5),
-                fillcolor="rgba(226, 232, 240, 0.10)",
+                line=dict(color="#F1F5F9", width=2.5),
+                fillcolor="rgba(241, 245, 249, 0.12)",
             )
             st.plotly_chart(style_chart(fig, 285), use_container_width=True, config={"displayModeBar": False})
 
@@ -689,7 +754,7 @@ if page == "Fare Analytics":
                 y="route",
                 orientation="h",
                 color="price",
-                color_continuous_scale=["#64748B", "#94A3B8", "#E2E8F0"],
+                color_continuous_scale=["#64748B", "#94A3B8", "#F1F5F9"],
                 labels={"price": "Average Fare (₹)", "route": ""},
             )
             fig.update_coloraxes(showscale=False)
@@ -727,7 +792,6 @@ elif page == "Fare Explorer":
         with top_bar_r:
             st.button("Reset All", on_click=reset_filters, use_container_width=True)
 
-        # Compact 6-Column Filter Dock for Zero Excessive Scrolling
         f1, f2, f3, f4, f5, f6 = st.columns(6)
         with f1:
             origin = st.selectbox(
@@ -877,7 +941,7 @@ elif page == "Fare Explorer":
                     x="airline",
                     y="price",
                     color="price",
-                    color_continuous_scale=["#64748B", "#94A3B8", "#E2E8F0"],
+                    color_continuous_scale=["#64748B", "#94A3B8", "#F1F5F9"],
                     labels={"price": "Average Fare (₹)", "airline": ""},
                 )
                 fig.update_coloraxes(showscale=False)
@@ -900,7 +964,7 @@ elif page == "Fare Explorer":
                     x="stops",
                     y="price",
                     color="price",
-                    color_continuous_scale=["#64748B", "#94A3B8", "#E2E8F0"],
+                    color_continuous_scale=["#64748B", "#94A3B8", "#F1F5F9"],
                     labels={"price": "Average Fare (₹)", "stops": ""},
                 )
                 fig.update_coloraxes(showscale=False)
@@ -1012,7 +1076,7 @@ elif page == "Route Intelligence":
                 x="airline",
                 y="price",
                 color="class",
-                color_discrete_sequence=["#E2E8F0", "#64748B"],
+                color_discrete_sequence=["#F1F5F9", "#64748B"],
                 labels={"airline": "", "price": "Fare (₹)", "class": "Cabin"},
             )
             st.plotly_chart(style_chart(fig, 300), use_container_width=True, config={"displayModeBar": False})
