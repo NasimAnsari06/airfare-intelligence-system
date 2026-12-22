@@ -1,7 +1,7 @@
 # Airfare Intelligence System
-### Historical Fare Analytics · Route Insights · Machine Learning
+### Historical Fare Analytics · Route Insights · AI Assistant · Machine Learning
 
-An interactive data science application that transforms historical flight data into actionable airfare insights through exploratory analytics, airline comparisons, route intelligence, and machine-learning-based fare estimation.
+An interactive data science and AI-powered web application that transforms historical Indian domestic flight data into actionable airfare insights through exploratory analytics, airline comparisons, route intelligence, and a conversational Groq AI assistant inside a modern, translucent **Liquid Glass** UI.
 
 **[Live Demo](https://airfare-intelligence-system-4hw9s5imhilyg8uxqzrm3z.streamlit.app/)**
 
@@ -9,15 +9,15 @@ An interactive data science application that transforms historical flight data i
 
 ## Overview
 
-Airfare Intelligence System is designed to help users explore historical flight fares, understand pricing patterns, compare airlines, and investigate routes through an interactive dashboard. It combines data analysis, visualisation, and a saved machine learning model in a single Streamlit application.
+Airfare Intelligence System is designed to help users explore historical flight fares, understand pricing patterns across airlines and booking windows, investigate corridor-level spreads, and query dataset insights in plain English. It combines data analysis, interactive visualisations, a saved machine learning artifact, and Groq-powered conversational AI in a single Streamlit application.
 
 ## Key Capabilities
 
-- **Executive Dashboard** — Summarises flight records, airlines, routes, and historical fare statistics.
-- **Fare Explorer** — Filters and compares historical fares using flight and travel attributes.
-- **Fare Estimator** — Provides an interface for estimating fares using an integrated trained model.
-- **Route Intelligence** — Explores historical pricing patterns across routes.
-- **Dataset Explorer** — Enables interactive inspection and filtering of flight records.
+- **Fare Analytics** — Summarises flight records, carriers, active routes, average fares, AI Market Insights, median fare by airline, cabin class split, booking lead-time curve, and top 8 highest average-fare routes.
+- **Fare Explorer** — Features a 6-column filter dock (Origin, Destination, Airline, Cabin, Departure Slot, Stops), days-left and fare range sliders, lowest recorded fare highlight, carrier/stop comparisons, sortable flight table (up to 500 rows), and CSV export.
+- **Route Intelligence** — Explores corridor-level pricing dispersion, fare spreads, AI-generated insights, quartile box plots by carrier and cabin, and an aggregated corridor breakdown table.
+- **Dataset Explorer** — Enables full-text search across historical records, filtered row/column/missing-cell counters, interactive preview (up to 1,000 rows), and CSV download.
+- **AI Flight Assistant (Groq)** — Built-in English conversational assistant powered by Groq's active chat models (with automatic model fallback) and grounded in verified Pandas calculations to answer questions about routes, airlines, booking windows, and project architecture.
 
 ## Dataset at a Glance
 
@@ -25,18 +25,21 @@ Airfare Intelligence System is designed to help users explore historical flight 
 |---|---:|
 | Flight records | 300,153 |
 | Airlines | 6 |
+| Cities | 6 |
 | Unique routes | 30 |
 | Average historical fare | ₹20,890 |
+| Booking lead window | 1–49 days |
 
-*Values represent the statistics displayed by the application.*
+*Values represent the statistics displayed by the live application.*
 
 ## Technology Stack
 
 **Language:** Python  
 **Data Analysis:** Pandas, NumPy  
-**Machine Learning:** Scikit-learn, Joblib  
+**Machine Learning:** Scikit-learn, Joblib (`best_model.joblib`)  
+**AI Integration:** Groq API (dynamic active model selection with fallback)  
 **Visualisation:** Plotly  
-**Web Application:** Streamlit  
+**Web Application & UI:** Streamlit with custom translucent Liquid Glass CSS  
 **Development:** Jupyter Notebook, Git
 
 ## Project Structure
@@ -51,34 +54,7 @@ airfare-intelligence-system/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_eda.ipynb
 │   └── 03_preprocessing_modeling.ipynb
+├── Airfare_Intelligence_System_Project_Report.pdf
+├── README.md
 ├── app.py
-├── requirements.txt
-└── README.md
-```
-
-## Methodology
-
-1. **Data Understanding** — Examine the dataset, columns, and data types.
-2. **Exploratory Analysis** — Investigate fare distributions, airline differences, and route patterns.
-3. **Preprocessing** — Prepare features and data for machine learning.
-4. **Model Development** — Train and evaluate a fare-prediction model.
-5. **Deployment** — Integrate the saved model into an interactive Streamlit dashboard.
-
-## Run Locally
-
-```bash
-git clone https://github.com/NasimAnsari06/airfare-intelligence-system.git
-python -m streamlit run app.py
-```
-
-## Important Note
-
-This project analyses **historical airfare data**; it does not fetch live ticket prices or guarantee future fares. Prediction quality depends on the trained model and its evaluation results.
-
-## Author
-
-**Nasimuddin Ansari**  
-B.Tech — Computer Science & Engineering  
----
-
-*Developed to bring data analytics, machine learning, and interactive visualisation together in one application.*
+└── requirements.txt
